@@ -41,24 +41,7 @@ function router() {
 window.addEventListener("hashchange", router);
 window.addEventListener("load", router);
 
-/* ---------- GALLERY ---------- */
-function loadGallery() {
-  const gallery = document.getElementById("gallery");
-
-  for (let i = 1; i <= 9; i++) {
-    const img = document.createElement("img");
-
-    img.loading = "lazy"; // lazy loading
-    img.dataset.src = `images/${i}.jpg`;
-
-    observer.observe(img);
-    img.addEventListener("click", () => openModal(img.src));
-
-    gallery.appendChild(img);
-  }
-}
-
-/* LAZY LOADING */
+/* ---------- LAZY LOADING ---------- */
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -67,6 +50,22 @@ const observer = new IntersectionObserver(entries => {
     }
   });
 });
+
+/* ---------- GALLERY ---------- */
+function loadGallery() {
+  const gallery = document.getElementById("gallery");
+
+  for (let i = 1; i <= 9; i++) {
+    const img = document.createElement("img");
+    img.dataset.src = `images/${i}.jpg`;
+    img.loading = "lazy";
+
+    observer.observe(img);
+    img.addEventListener("click", () => openModal(img.src));
+
+    gallery.appendChild(img);
+  }
+}
 
 /* ---------- MODAL ---------- */
 const modal = document.getElementById("modal");
@@ -86,6 +85,7 @@ modal.onclick = e => {
 /* ---------- FORM ---------- */
 function initForm() {
   const form = document.getElementById("contactForm");
+  const captcha = document.getElementById("captcha");
 
   form.addEventListener("submit", e => {
     e.preventDefault();
