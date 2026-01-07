@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>SPA JavaScript</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="#/">Home</a>
+  <a href="#/about">About</a>
+  <a href="#/gallery">Gallery</a>
+  <a href="#/contact">Contact</a>
+</nav>
+
+<main id="app"></main>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <span id="closeModal">&times;</span>
+    <img id="modalImage" />
+  </div>
+</div>
+
+<script src="js/router.js"></script>
+</body>
+</html>
